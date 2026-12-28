@@ -40,9 +40,9 @@ namespace LinqGyakorlo
             Feladat25();
             Feladat26();
             Feladat27();
-            // Feladat28();
-            // Feladat29();
-            // Feladat30();
+            Feladat28();
+            Feladat29();
+            Feladat30();
             // Feladat31();
             // Feladat32();
             // Feladat33();
@@ -690,20 +690,67 @@ namespace LinqGyakorlo
         // 28. Első szegedi hallgató (First/FirstOrDefault).
         static void Feladat28()
         {
-            // TODO
+            // Megkeressük az első szegedi hallgatót.
+            var elsoSzegedi = SampleData.Students
+                .First(hallgato => hallgato.City == "Szeged");
+
+            Console.WriteLine("Első szegedi hallgató (First):");
+            Console.WriteLine(elsoSzegedi);
+
+            // Ugyanezt megkeressük a FirstOrDefault segítségével.
+            var szegediHallgato = SampleData.Students
+                .FirstOrDefault(hallgato => hallgato.City == "Szeged");
+
+            Console.WriteLine("\nElső szegedi hallgató (FirstOrDefault):");
+
+            if (szegediHallgato != null)
+            {
+                Console.WriteLine(szegediHallgato);
+            }
+            else
+            {
+                Console.WriteLine("Nem található szegedi hallgató.");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 29. Az egyetlen "Lakatos Kata" nevű hallgató (Single/SingleOrDefault),
         //     majd egy olyan eset kipróbálása try-catch-csel, ahol több találat van.
         static void Feladat29()
         {
-            // TODO
+            // Megkeressük Lakatos Katát.
+            var hallgato = SampleData.Students
+                .Single(hallgato => hallgato.Name == "Lakatos Kata");
+
+            Console.WriteLine("Keresett hallgató:");
+            Console.WriteLine(hallgato);
+
+            // Szándékosan több találatot eredményező keresés.
+            try
+            {
+                var budapestiHallgato = SampleData.Students
+                    .Single(hallgato => hallgato.City == "Budapest");
+
+                Console.WriteLine(budapestiHallgato);
+            }
+            catch (InvalidOperationException)
+            {
+                // A Single hibát dob, ha nem pontosan egy találat van.
+                Console.WriteLine("Hiba: több budapesti hallgató is található!");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 30. A 3. indexű (0-tól) hallgató (ElementAt).
         static void Feladat30()
         {
-            // TODO
+            // Lekérjük a hallgatók listájának 3-as indexű elemét.
+            var hallgato = SampleData.Students
+                .ElementAt(3);
+
+            Console.WriteLine("A 3-as indexű hallgató:");
+            Console.WriteLine(hallgato);
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 9. Particionálás — Skip, Take, SkipWhile, TakeWhile, Chunk ----------

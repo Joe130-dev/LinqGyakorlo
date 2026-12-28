@@ -27,9 +27,9 @@ namespace LinqGyakorlo
             Feladat12();
             Feladat13();
             Feladat14();
-            // Feladat15();
-            // Feladat16();
-            // Feladat17();
+            Feladat15();
+            Feladat16();
+            Feladat17();
             // Feladat18();
             // Feladat19();
             // Feladat20();
@@ -357,19 +357,108 @@ namespace LinqGyakorlo
         // 15. Enrollments + Students Join: hallgató neve minden beiratkozáshoz.
         static void Feladat15()
         {
-            // TODO
+            // A beiratkozásokat összekapcsoljuk a hallgatókkal.
+            var beiratkozasok = SampleData.Enrollments
+                .Join(
+                    SampleData.Students,
+                    beiratkozas => beiratkozas.StudentId,
+                    hallgato => hallgato.Id,
+                    (beiratkozas, hallgato) => new
+                    {
+                        HallgatoNev = hallgato.Name,
+                        KurzusId = beiratkozas.CourseId,
+                        Jegy = beiratkozas.Grade
+                    })
+                .ToList();
+
+            // Kiírjuk a beiratkozásokat a hallgatók nevével.
+            Console.WriteLine("Beiratkozások hallgatói nevekkel:");
+
+            foreach (var adat in beiratkozasok)
+            {
+                Console.WriteLine(
+                    $"{adat.HallgatoNev} - Kurzus ID: {adat.KurzusId}, Jegy: {adat.Jegy}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 16. Háromtáblás Join: hallgató neve, kurzus neve, érdemjegy.
         static void Feladat16()
         {
-            // TODO
+            // Először a beiratkozásokat összekapcsoljuk a hallgatókkal.
+            var eredmenyek = SampleData.Enrollments
+                .Join(
+                    SampleData.Students,
+                    beiratkozas => beiratkozas.StudentId,
+                    hallgato => hallgato.Id,
+                    (beiratkozas, hallgato) => new
+                    {
+                        Beiratkozas = beiratkozas,
+                        HallgatoNev = hallgato.Name
+                    })
+
+                // Ezután az eredményt összekapcsoljuk a kurzusokkal.
+                .Join(
+                    SampleData.Courses,
+                    adat => adat.Beiratkozas.CourseId,
+                    kurzus => kurzus.Id,
+                    (adat, kurzus) => new
+                    {
+                        HallgatoNev = adat.HallgatoNev,
+                        KurzusNev = kurzus.Name,
+                        Jegy = adat.Beiratkozas.Grade
+                    })
+                .ToList();
+
+            // Kiírjuk a hallgatók kurzusait és jegyeit.
+            Console.WriteLine("Hallgatók, kurzusok és jegyek:");
+
+            foreach (var adat in eredmenyek)
+            {
+                Console.WriteLine(
+                    $"{adat.HallgatoNev} - {adat.KurzusNev} - Jegy: {adat.Jegy}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 17. GroupJoin: hallgatónként a beiratkozásai (azok is, akiknek nincs).
         static void Feladat17()
         {
-            // TODO
+            // Minden hallgatóhoz hozzárendeljük a beiratkozásait.
+            var hallgatoBeiratkozasok = SampleData.Students
+                .GroupJoin(
+                    SampleData.Enrollments,
+                    hallgato => hallgato.Id,
+                    beiratkozas => beiratkozas.StudentId,
+                    (hallgato, beiratkozasok) => new
+                    {
+                        HallgatoNev = hallgato.Name,
+                        Beiratkozasok = beiratkozasok.ToList()
+                    })
+                .ToList();
+
+            // Kiírjuk az összes hallgatót és a beiratkozásait.
+            Console.WriteLine("Hallgatók és beiratkozásaik:");
+
+            foreach (var hallgato in hallgatoBeiratkozasok)
+            {
+                Console.WriteLine($"\n{hallgato.HallgatoNev}:");
+
+                // Ellenőrizzük, hogy van-e beiratkozása.
+                if (hallgato.Beiratkozasok.Count == 0)
+                {
+                    Console.WriteLine("Nincs beiratkozása.");
+                }
+                else
+                {
+                    foreach (var beiratkozas in hallgato.Beiratkozasok)
+                    {
+                        Console.WriteLine(
+                            $"- Kurzus ID: {beiratkozas.CourseId}, Jegy: {beiratkozas.Grade}");
+                    }
+                }
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 6. Halmazműveletek — Distinct, Union, Intersect, Except, Concat, Zip ----------

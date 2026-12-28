@@ -13,10 +13,10 @@ namespace LinqGyakorlo
             // Írd meg a LINQ lekérdezést a metódus törzsében, majd
             // vedd ki a kommentet a hívása elől, hogy lásd az eredményt.
 
-            // Feladat01();
-            // Feladat02();
-            // Feladat03();
-            // Feladat04();
+            Feladat01();
+            Feladat02();
+            Feladat03();
+            Feladat04();
             // Feladat05();
             // Feladat06();
             // Feladat07();
@@ -60,25 +60,76 @@ namespace LinqGyakorlo
         // 1. Hallgatók, akiknek 4.0 fölötti az átlaga.
         static void Feladat01()
         {
-            // TODO
+            // Kiválasztjuk a 4,0 fölötti átlaggal rendelkező hallgatókat.
+            var joTanulok = SampleData.Students
+                .Where(hallgato => hallgato.GradeAverage > 4.0)
+                .ToList();
+
+            // Kiírjuk a megfelelő hallgatókat a konzolra.
+            Console.WriteLine("4,0 fölötti átlagú hallgatók:");
+
+            foreach (var hallgato in joTanulok)
+            {
+                Console.WriteLine(hallgato);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 2. Budapesti hallgatók.
         static void Feladat02()
         {
-            // TODO
+                // Kiválasztjuk azokat a hallgatókat, akik Budapesten laknak.
+                var budapestiHallgatok = SampleData.Students
+                    .Where(hallgato => hallgato.City == "Budapest")
+                    .ToList();
+
+                // Kiírjuk a budapesti hallgatók adatait.
+                Console.WriteLine("Budapesti hallgatók:");
+
+                foreach (var hallgato in budapestiHallgatok)
+                {
+                Console.WriteLine(hallgato);
+                }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 3. Kurzusok, amelyek kreditértéke legalább 5.
         static void Feladat03()
         {
-            // TODO
+            // Kiválasztjuk a legalább 5 kredites kurzusokat.
+            var magasKreditesKurzusok = SampleData.Courses
+                .Where(kurzus => kurzus.Credit >= 5)
+                .ToList();
+
+            // Kiírjuk a megfelelő kurzusokat.
+            Console.WriteLine("Legalább 5 kredites kurzusok:");
+
+            foreach (var kurzus in magasKreditesKurzusok)
+            {
+                Console.WriteLine(kurzus);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 4. Hallgatók 20-23 év között (határokkal), akik nem budapestiek.
         static void Feladat04()
         {
-            // TODO
+            // Kiválasztjuk a 20–23 év közötti, nem budapesti hallgatókat.
+            var megfeleloHallgatok = SampleData.Students
+                .Where(hallgato =>
+                    hallgato.Age >= 20 &&
+                    hallgato.Age <= 23 &&
+                    hallgato.City != "Budapest")
+                .ToList();
+
+            // Kiírjuk a feltételeknek megfelelő hallgatókat.
+            Console.WriteLine("20–23 év közötti, nem budapesti hallgatók:");
+
+            foreach (var hallgato in megfeleloHallgatok)
+            {
+                Console.WriteLine(hallgato);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 2. Vetítés — Select, SelectMany ----------

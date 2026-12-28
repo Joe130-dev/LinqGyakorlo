@@ -35,11 +35,11 @@ namespace LinqGyakorlo
             Feladat20();
             Feladat21();
             Feladat22();
-            // Feladat23();
-            // Feladat24();
-            // Feladat25();
-            // Feladat26();
-            // Feladat27();
+            Feladat23();
+            Feladat24();
+            Feladat25();
+            Feladat26();
+            Feladat27();
             // Feladat28();
             // Feladat29();
             // Feladat30();
@@ -618,31 +618,71 @@ namespace LinqGyakorlo
         // 23. Hallgatók száma összesen, illetve akiknek átlaga > 4.0 (Count).
         static void Feladat23()
         {
-            // TODO
+            // Megszámoljuk az összes hallgatót.
+            int osszesHallgato = SampleData.Students.Count();
+
+            // Megszámoljuk a 4,0 fölötti átlagú hallgatókat.
+            int joTanulok = SampleData.Students
+                .Count(hallgato => hallgato.GradeAverage > 4.0);
+
+            Console.WriteLine($"Összes hallgató: {osszesHallgato} fő");
+            Console.WriteLine($"4,0 fölötti átlagú hallgatók: {joTanulok} fő");
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 24. Az összes kurzus kredit-összege (Sum).
         static void Feladat24()
         {
-            // TODO
+            // Összeadjuk az összes kurzus kreditértékét.
+            int osszesKredit = SampleData.Courses
+                .Sum(kurzus => kurzus.Credit);
+
+            Console.WriteLine($"Összes kredit: {osszesKredit}");
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 25. Hallgatók átlagéletkora (Average).
         static void Feladat25()
         {
-            // TODO
+            // Kiszámítjuk a hallgatók életkorának átlagát.
+            double atlagEletkor = SampleData.Students
+                .Average(hallgato => hallgato.Age);
+
+            Console.WriteLine($"A hallgatók átlagéletkora: {atlagEletkor:0.00} év");
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 26. Legfiatalabb és legidősebb hallgató életkora (Min, Max).
         static void Feladat26()
         {
-            // TODO
+            // Megkeressük a legkisebb életkort.
+            int legfiatalabb = SampleData.Students
+                .Min(hallgato => hallgato.Age);
+
+            // Megkeressük a legnagyobb életkort.
+            int legidosebb = SampleData.Students
+                .Max(hallgato => hallgato.Age);
+
+            Console.WriteLine($"Legfiatalabb hallgató életkora: {legfiatalabb} év");
+            Console.WriteLine($"Legidősebb hallgató életkora: {legidosebb} év");
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 27. Aggregate: hallgatónevek vesszővel elválasztva egy stringbe.
         static void Feladat27()
         {
-            // TODO
+            // Lekérjük a hallgatók neveit.
+            var hallgatoNevek = SampleData.Students
+                .Select(hallgato => hallgato.Name);
+
+            // A neveket egyetlen szöveggé fűzzük össze.
+            string osszefuzottNevek = hallgatoNevek
+                .Aggregate((eddigiSzoveg, kovetkezoNev) =>
+                    eddigiSzoveg + ", " + kovetkezoNev);
+
+            Console.WriteLine("Hallgatók nevei:");
+            Console.WriteLine(osszefuzottNevek);
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 8. Elemkiválasztás — First, Last, Single, ElementAt ----------

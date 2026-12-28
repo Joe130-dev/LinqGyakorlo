@@ -43,10 +43,10 @@ namespace LinqGyakorlo
             Feladat28();
             Feladat29();
             Feladat30();
-            // Feladat31();
-            // Feladat32();
-            // Feladat33();
-            // Feladat34();
+            Feladat31();
+            Feladat32();
+            Feladat33();
+            Feladat34();
             // Feladat35();
             // Feladat36();
             // Feladat37();
@@ -758,25 +758,101 @@ namespace LinqGyakorlo
         // 31. TOP 3 hallgató átlag szerint (Take).
         static void Feladat31()
         {
-            // TODO
+            // A hallgatókat átlag szerint csökkenő sorrendbe rendezzük,
+            // majd kiválasztjuk az első három hallgatót.
+            var legjobbHallgatok = SampleData.Students
+                .OrderByDescending(hallgato => hallgato.GradeAverage)
+                .Take(3)
+                .ToList();
+
+            Console.WriteLine("A három legjobb hallgató:");
+
+            foreach (var hallgato in legjobbHallgatok)
+            {
+                Console.WriteLine(hallgato);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 32. Az első 3 utáni hallgatók (Skip).
         static void Feladat32()
         {
-            // TODO
+            // A hallgatókat átlag szerint csökkenő sorrendbe rendezzük,
+            // majd kihagyjuk az első három hallgatót.
+            var tovabbiHallgatok = SampleData.Students
+                .OrderByDescending(hallgato => hallgato.GradeAverage)
+                .Skip(3)
+                .ToList();
+
+            Console.WriteLine("A három legjobb hallgató utáni hallgatók:");
+
+            foreach (var hallgato in tovabbiHallgatok)
+            {
+                Console.WriteLine(hallgato);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 33. Életkor szerint rendezve: TakeWhile (21 évnél fiatalabbak), majd SkipWhile (a többi).
         static void Feladat33()
         {
-            // TODO
+            // A hallgatókat életkor szerint növekvő sorrendbe rendezzük.
+            var rendezettHallgatok = SampleData.Students
+                .OrderBy(hallgato => hallgato.Age)
+                .ToList();
+
+            // Kiválasztjuk a lista elejéről a 21 évnél fiatalabbakat.
+            var fiatalabbHallgatok = rendezettHallgatok
+                .TakeWhile(hallgato => hallgato.Age < 21)
+                .ToList();
+
+            // Átugorjuk a lista elején lévő 21 évnél fiatalabbakat.
+            var idosebbHallgatok = rendezettHallgatok
+                .SkipWhile(hallgato => hallgato.Age < 21)
+                .ToList();
+
+            Console.WriteLine("21 évnél fiatalabb hallgatók:");
+
+            foreach (var hallgato in fiatalabbHallgatok)
+            {
+                Console.WriteLine(hallgato);
+            }
+
+            Console.WriteLine("\n21 éves vagy idősebb hallgatók:");
+
+            foreach (var hallgato in idosebbHallgatok)
+            {
+                Console.WriteLine(hallgato);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 34. Hallgatók felbontása 4 fős csoportokra (Chunk).
         static void Feladat34()
         {
-            // TODO
+            // A hallgatókat négyes csoportokra bontjuk.
+            var hallgatoCsoportok = SampleData.Students
+                .Chunk(4)
+                .ToList();
+
+            Console.WriteLine("Hallgatók négyes csoportokban:");
+
+            int csoportSzam = 1;
+
+            // Végigmegyünk a létrehozott csoportokon.
+            foreach (var csoport in hallgatoCsoportok)
+            {
+                Console.WriteLine($"\n{csoportSzam}. csoport:");
+
+                // Kiírjuk az adott csoport hallgatóit.
+                foreach (var hallgato in csoport)
+                {
+                    Console.WriteLine(hallgato.Name);
+                }
+
+                csoportSzam++;
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 10. Egyéb — Any, All, Contains, ToDictionary, ToHashSet, DefaultIfEmpty ----------

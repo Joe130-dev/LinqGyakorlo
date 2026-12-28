@@ -24,9 +24,9 @@ namespace LinqGyakorlo
             Feladat09();
             Feladat10();
             Feladat11();
-            // Feladat12();
-            // Feladat13();
-            // Feladat14();
+            Feladat12();
+            Feladat13();
+            Feladat14();
             // Feladat15();
             // Feladat16();
             // Feladat17();
@@ -294,19 +294,62 @@ namespace LinqGyakorlo
         // 12. Hallgatók száma városonként.
         static void Feladat12()
         {
-            // TODO
+            // A hallgatókat lakóhelyük szerint csoportosítjuk.
+            var varosok = SampleData.Students
+                .GroupBy(hallgato => hallgato.City)
+                .ToList();
+
+            // Kiírjuk az egyes városokat és a hozzájuk tartozó hallgatók számát.
+            Console.WriteLine("Hallgatók száma városonként:");
+
+            foreach (var varos in varosok)
+            {
+                Console.WriteLine($"{varos.Key}: {varos.Count()} fő");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 13. Átlagos tanulmányi átlag városonként.
         static void Feladat13()
         {
-            // TODO
+            // A hallgatókat város szerint csoportosítjuk.
+            var varosok = SampleData.Students
+                .GroupBy(hallgato => hallgato.City)
+                .ToList();
+
+            // Minden városban kiszámítjuk a hallgatók átlagát.
+            Console.WriteLine("Tanulmányi átlag városonként:");
+
+            foreach (var varos in varosok)
+            {
+                double tanulmanyiAtlag = varos.Average(hallgato => hallgato.GradeAverage);
+
+                Console.WriteLine($"{varos.Key}: {tanulmanyiAtlag:0.00}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 14. Kurzusnevek kategóriánként.
         static void Feladat14()
         {
-            // TODO
+            // A kurzusokat kategóriák szerint csoportosítjuk.
+            var kategoriak = SampleData.Courses
+                .GroupBy(kurzus => kurzus.Category)
+                .ToList();
+
+            // Kiírjuk a kategóriákat és a hozzájuk tartozó kurzusokat.
+            Console.WriteLine("Kurzusok kategóriánként:");
+
+            foreach (var kategoria in kategoriak)
+            {
+                Console.WriteLine($"\n{kategoria.Key}:");
+
+                foreach (var kurzus in kategoria)
+                {
+                    Console.WriteLine($"- {kurzus.Name}");
+                }
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 5. Összekapcsolás — Join, GroupJoin ----------

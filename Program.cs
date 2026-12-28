@@ -17,10 +17,10 @@ namespace LinqGyakorlo
             Feladat02();
             Feladat03();
             Feladat04();
-            // Feladat05();
-            // Feladat06();
-            // Feladat07();
-            // Feladat08();
+            Feladat05();
+            Feladat06();
+            Feladat07();
+            Feladat08();
             // Feladat09();
             // Feladat10();
             // Feladat11();
@@ -137,25 +137,98 @@ namespace LinqGyakorlo
         // 5. Csak a hallgatók nevei.
         static void Feladat05()
         {
-            // TODO
+            // A hallgatók listájából csak a neveket választjuk ki.
+            var hallgatoNevek = SampleData.Students
+                .Select(hallgato => hallgato.Name)
+                .ToList();
+
+            // Kiírjuk a hallgatók neveit a konzolra.
+            Console.WriteLine("Hallgatók nevei:");
+
+            foreach (var nev in hallgatoNevek)
+            {
+                Console.WriteLine(nev);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 6. Anonim típusú lista: Name, GradeAverage.
         static void Feladat06()
         {
-            // TODO
+            // Minden hallgatóból kiválasztjuk a nevét és a tanulmányi átlagát.
+            // A new kulcsszóval névtelen (anonim) objektumot hozunk létre.
+            var hallgatoAtlagok = SampleData.Students
+                .Select(hallgato => new
+                {
+                    hallgato.Name,
+                    hallgato.GradeAverage
+                })
+                .ToList();
+
+            // Kiírjuk a hallgatók nevét és tanulmányi átlagát.
+            Console.WriteLine("Hallgatók és tanulmányi átlaguk:");
+
+            foreach (var hallgato in hallgatoAtlagok)
+            {
+                Console.WriteLine($"{hallgato.Name}: {hallgato.GradeAverage:0.00}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 7. Kurzus neve + a kurzust tartó tanár neve (Select, Join nélkül).
         static void Feladat07()
         {
-            // TODO
+            // Végigmegyünk a kurzusokon, és minden kurzushoz
+            // megkeressük a hozzá tartozó tanárt az azonosító alapján.
+            var kurzusTanarok = SampleData.Courses
+                .Select(kurzus => new
+                {
+                    KurzusNev = kurzus.Name,
+
+                    // A kurzus TeacherId mezőjét összehasonlítjuk
+                    // a tanár Id mezőjével.
+                    TanarNev = SampleData.Teachers
+                        .FirstOrDefault(tanar => tanar.Id == kurzus.TeacherId)?.Name
+                })
+                .ToList();
+
+            // Kiírjuk a kurzusok és tanárok nevét.
+            Console.WriteLine("Kurzusok és oktatóik:");
+
+            foreach (var adat in kurzusTanarok)
+            {
+                Console.WriteLine($"{adat.KurzusNev} - {adat.TanarNev}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 8. SelectMany: beiratkozások lapos listája hallgató névvel.
         static void Feladat08()
         {
-            // TODO
+            // Minden hallgatóhoz megkeressük a hozzá tartozó beiratkozásokat.
+            // A SelectMany az eredményeket egyetlen közös listába gyűjti.
+            var beiratkozasok = SampleData.Students
+                .SelectMany(hallgato => SampleData.Enrollments
+                    .Where(beiratkozas => beiratkozas.StudentId == hallgato.Id)
+                    .Select(beiratkozas => new
+                    {
+                        StudentName = hallgato.Name,
+                        CourseId = beiratkozas.CourseId,
+                        Grade = beiratkozas.Grade
+                    }))
+                .ToList();
+
+            // Kiírjuk az összes beiratkozást.
+            Console.WriteLine("Hallgatók beiratkozásai:");
+
+            foreach (var beiratkozas in beiratkozasok)
+            {
+                Console.WriteLine(
+                    $"{beiratkozas.StudentName} - " +
+                    $"Kurzus ID: {beiratkozas.CourseId}, " +
+                    $"Jegy: {beiratkozas.Grade}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 3. Rendezés — OrderBy, ThenBy, Reverse ----------

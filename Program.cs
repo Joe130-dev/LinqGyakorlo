@@ -21,9 +21,9 @@ namespace LinqGyakorlo
             Feladat06();
             Feladat07();
             Feladat08();
-            // Feladat09();
-            // Feladat10();
-            // Feladat11();
+            Feladat09();
+            Feladat10();
+            Feladat11();
             // Feladat12();
             // Feladat13();
             // Feladat14();
@@ -236,19 +236,57 @@ namespace LinqGyakorlo
         // 9. Hallgatók átlag szerint csökkenő sorrendben.
         static void Feladat09()
         {
-            // TODO
+            // A hallgatókat tanulmányi átlag szerint csökkenő sorrendbe rendezzük.
+            var rendezettHallgatok = SampleData.Students
+                .OrderByDescending(hallgato => hallgato.GradeAverage)
+                .ToList();
+
+            // Kiírjuk a rendezett hallgatók adatait.
+            Console.WriteLine("Hallgatók tanulmányi átlag szerint, csökkenő sorrendben:");
+
+            foreach (var hallgato in rendezettHallgatok)
+            {
+                Console.WriteLine(hallgato);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 10. Hallgatók város szerint, majd név szerint növekvő sorrendben.
         static void Feladat10()
         {
-            // TODO
+            // Először város, majd név szerint rendezzük a hallgatókat.
+            var rendezettHallgatok = SampleData.Students
+                .OrderBy(hallgato => hallgato.City)
+                .ThenBy(hallgato => hallgato.Name)
+                .ToList();
+
+            // Kiírjuk a rendezett hallgatókat.
+            Console.WriteLine("Hallgatók város és név szerint rendezve:");
+
+            foreach (var hallgato in rendezettHallgatok)
+            {
+                Console.WriteLine($"{hallgato.City} - {hallgato.Name}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 11. Kurzusok eredeti sorrendjének megfordítása (Reverse).
         static void Feladat11()
         {
-            // TODO
+            // Megfordítjuk a kurzusok eredeti sorrendjét.
+            var forditottKurzusok = SampleData.Courses
+                .AsEnumerable()
+                .Reverse()
+                .ToList();
+
+            // Kiírjuk a kurzusokat fordított sorrendben.
+            Console.WriteLine("Kurzusok fordított sorrendben:");
+
+            foreach (var kurzus in forditottKurzusok)
+            {
+                Console.WriteLine(kurzus.Name);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 4. Csoportosítás — GroupBy ----------

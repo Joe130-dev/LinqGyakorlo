@@ -30,11 +30,11 @@ namespace LinqGyakorlo
             Feladat15();
             Feladat16();
             Feladat17();
-            // Feladat18();
-            // Feladat19();
-            // Feladat20();
-            // Feladat21();
-            // Feladat22();
+            Feladat18();
+            Feladat19();
+            Feladat20();
+            Feladat21();
+            Feladat22();
             // Feladat23();
             // Feladat24();
             // Feladat25();
@@ -466,31 +466,151 @@ namespace LinqGyakorlo
         // 18. Hány különböző város van a hallgatók között (Distinct).
         static void Feladat18()
         {
-            // TODO
+            // Lekérjük a hallgatók városait, az ismétlődéseket eltávolítjuk.
+            var varosok = SampleData.Students
+                .Select(hallgato => hallgato.City)
+                .Distinct()
+                .ToList();
+
+            Console.WriteLine("Különböző városok:");
+
+            foreach (var varos in varosok)
+            {
+                Console.WriteLine(varos);
+            }
+
+            // Megszámoljuk a különböző városokat.
+            Console.WriteLine($"Városok száma: {varosok.Count}");
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 19. Különböző kurzuskategóriák (Distinct).
         static void Feladat19()
         {
-            // TODO
+            // Kiválasztjuk a kurzusok kategóriáit,
+            // majd eltávolítjuk az ismétlődéseket.
+            var kategoriak = SampleData.Courses
+                .Select(kurzus => kurzus.Category)
+                .Distinct()
+                .ToList();
+
+            Console.WriteLine("Különböző kurzuskategóriák:");
+
+            foreach (var kategoria in kategoriak)
+            {
+                Console.WriteLine(kategoria);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 20. Union, Intersect, Except a "kiváló" (átlag >= 4.5) és "budapesti" hallgatók nevei között.
         static void Feladat20()
         {
-            // TODO
+            // Legalább 4,5-ös átlagú hallgatók nevei.
+            var joTanulok = SampleData.Students
+                .Where(hallgato => hallgato.GradeAverage >= 4.5)
+                .Select(hallgato => hallgato.Name)
+                .ToList();
+
+            // Budapesti hallgatók nevei.
+            var budapestiek = SampleData.Students
+                .Where(hallgato => hallgato.City == "Budapest")
+                .Select(hallgato => hallgato.Name)
+                .ToList();
+
+            // Egyesítés: akik bármelyik listában szerepelnek.
+            var egyesites = joTanulok.Union(budapestiek).ToList();
+
+            // Metszet: akik mindkét listában szerepelnek.
+            var metszet = joTanulok.Intersect(budapestiek).ToList();
+
+            // Különbség: jó tanulók, akik nem budapestiek.
+            var kulonbseg = joTanulok.Except(budapestiek).ToList();
+
+            Console.WriteLine("Egyesítés (Union):");
+
+            foreach (var nev in egyesites)
+            {
+                Console.WriteLine(nev);
+            }
+
+            Console.WriteLine("\nMetszet (Intersect):");
+
+            foreach (var nev in metszet)
+            {
+                Console.WriteLine(nev);
+            }
+
+            Console.WriteLine("\nKülönbség (Except):");
+
+            foreach (var nev in kulonbseg)
+            {
+                Console.WriteLine(nev);
+            }
+            Console.WriteLine("--------------------------------------------------");
+
         }
 
         // 21. Concat: Matematika + Informatika kurzusnevek.
         static void Feladat21()
         {
-            // TODO
+            // Matematikai kurzusok nevei.
+            var matematikaKurzusok = SampleData.Courses
+                .Where(kurzus => kurzus.Category == "Matematika")
+                .Select(kurzus => kurzus.Name)
+                .ToList();
+
+            // Informatikai kurzusok nevei.
+            var informatikaKurzusok = SampleData.Courses
+                .Where(kurzus => kurzus.Category == "Informatika")
+                .Select(kurzus => kurzus.Name)
+                .ToList();
+
+            // A két listát egymás után összefűzzük.
+            var osszesKurzus = matematikaKurzusok
+                .Concat(informatikaKurzusok)
+                .ToList();
+
+            Console.WriteLine("Matematika és informatika kurzusok:");
+
+            foreach (var kurzus in osszesKurzus)
+            {
+                Console.WriteLine(kurzus);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 22. Zip: első 4 hallgató neve + első 4 kurzus neve párban.
         static void Feladat22()
         {
-            // TODO
+            // Lekérjük az első négy hallgató nevét.
+            var hallgatoNevek = SampleData.Students
+                .Select(hallgato => hallgato.Name)
+                .Take(4)
+                .ToList();
+
+            // Lekérjük az első négy kurzus nevét.
+            var kurzusNevek = SampleData.Courses
+                .Select(kurzus => kurzus.Name)
+                .Take(4)
+                .ToList();
+
+            // A két listát az elemek sorrendje alapján párosítjuk.
+            var parok = hallgatoNevek
+                .Zip(kurzusNevek, (hallgato, kurzus) => new
+                {
+                    HallgatoNev = hallgato,
+                    KurzusNev = kurzus
+                })
+                .ToList();
+
+            Console.WriteLine("Hallgatók és kurzusok párosítása:");
+
+            foreach (var par in parok)
+            {
+                Console.WriteLine($"{par.HallgatoNev} - {par.KurzusNev}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // ---------- 7. Aggregálás — Count, Sum, Average, Min, Max, Aggregate ----------

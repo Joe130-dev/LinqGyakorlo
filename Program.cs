@@ -47,12 +47,12 @@ namespace LinqGyakorlo
             Feladat32();
             Feladat33();
             Feladat34();
-            // Feladat35();
-            // Feladat36();
-            // Feladat37();
-            // Feladat38();
-            // Feladat39();
-            // Feladat40();
+            Feladat35();
+            Feladat36();
+            Feladat37();
+            Feladat38();
+            Feladat39();
+            Feladat40();
         }
 
         // ---------- 1. Szűrés — Where ----------
@@ -860,37 +860,92 @@ namespace LinqGyakorlo
         // 35. Van-e hallgató 2.5 alatti átlaggal (Any).
         static void Feladat35()
         {
-            // TODO
+            // Megvizsgáljuk, van-e 2,5 alatti átlagú hallgató.
+            bool vanGyengeAtlag = SampleData.Students
+                .Any(hallgato => hallgato.GradeAverage < 2.5);
+
+            Console.WriteLine($"Van 2,5 alatti átlagú hallgató? {vanGyengeAtlag}");
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 36. Minden hallgató 18 évesnél idősebb-e (All).
         static void Feladat36()
         {
-            // TODO
+            // Ellenőrizzük, hogy minden hallgató 18 évnél idősebb-e.
+            bool mindenkiFelnot = SampleData.Students
+                .All(hallgato => hallgato.Age > 18);
+
+            Console.WriteLine($"Minden hallgató elmúlt 18 éves? {mindenkiFelnot}");
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 37. Szerepel-e "Pécs" a városok között (Contains).
         static void Feladat37()
         {
-            // TODO
+            // Lekérjük a hallgatók városait.
+            var varosok = SampleData.Students
+                .Select(hallgato => hallgato.City)
+                .ToList();
+
+            // Megvizsgáljuk, hogy szerepel-e Pécs a listában.
+            bool vanPecs = varosok.Contains("Pécs");
+
+            Console.WriteLine($"Szerepel Pécs a városok között? {vanPecs}");
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 38. Dictionary<int, string> a hallgatók Id-je és neve alapján (ToDictionary).
         static void Feladat38()
         {
-            // TODO
+            // Szótárat készítünk: kulcs = hallgató ID, érték = hallgató neve.
+            Dictionary<int, string> hallgatoSzotar = SampleData.Students
+                .ToDictionary(
+                    hallgato => hallgato.Id,
+                    hallgato => hallgato.Name
+                );
+
+            Console.WriteLine("Hallgatók szótárban:");
+
+            foreach (var hallgato in hallgatoSzotar)
+            {
+                Console.WriteLine($"{hallgato.Key}: {hallgato.Value}");
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 39. HashSet<string> a kurzuskategóriákból (ToHashSet).
         static void Feladat39()
         {
-            // TODO
+            // A kurzuskategóriákat egyedi értékeket tároló halmazba gyűjtjük.
+            HashSet<string> kategoriak = SampleData.Courses
+                .Select(kurzus => kurzus.Category)
+                .ToHashSet();
+
+            Console.WriteLine("Egyedi kurzuskategóriák:");
+
+            foreach (var kategoria in kategoriak)
+            {
+                Console.WriteLine(kategoria);
+            }
+            Console.WriteLine("--------------------------------------------------");
         }
 
         // 40. Nem létező kurzushoz tartozó beiratkozások, DefaultIfEmpty kezeléssel.
         static void Feladat40()
         {
-            // TODO
+            // Nem létező kurzus beiratkozásait keressük.
+            var beiratkozasok = SampleData.Enrollments
+                .Where(beiratkozas => beiratkozas.CourseId == 999)
+                .Select(beiratkozas => $"Hallgató ID: {beiratkozas.StudentId}")
+                .DefaultIfEmpty("Nincs beiratkozás ehhez a kurzushoz.")
+                .ToList();
+
+            Console.WriteLine("A 999-es kurzus beiratkozásai:");
+
+            foreach (var beiratkozas in beiratkozasok)
+            {
+                Console.WriteLine(beiratkozas);
+            }
         }
     }
 }
